@@ -1,0 +1,1 @@
+Currently, it is recommended to begin a new project based on the latest version of the project. Once this has been created, you can then move your game project into it, if it exists.
