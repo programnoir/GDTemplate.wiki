@@ -14,6 +14,8 @@ If you'd like to contribute to GDTemplate, the steps are generally straightforwa
 4. Under the branch menu, select "new branch."
 5. Select an up-to-date branch to base your contribution on (generally this won't be master).
 6. Name your branch and create it.
+
+# Contributing to the project with your branch.
 7. Make changes to the project.
 8. Return to Github Desktop and ensure that only the files you changed are being committed.
 9. After making a commit (left pane), you can then create a pull request.
