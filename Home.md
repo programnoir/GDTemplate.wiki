@@ -1,7 +1,7 @@
 This is the main wiki menu for GDTemplate.
 
 # For Users
-* How to Use
+* [How to Use](https://github.com/nitronova/GDTemplate/wiki/How-to-Use) - WIP
 
 # For Contributors
 * Contribution Basics
