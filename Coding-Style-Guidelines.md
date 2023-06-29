@@ -68,6 +68,8 @@ Filenames and node names should match. As a pair, they should be unique.
 ### UI
 
 * UI scenes use a generic Control node as the owner, prepended with "UI".
+  * UI nodes found within these scenes do not use the UI prepend unless they are scenes.
+  * Rooms do not use the UI prepend.
 * Layout nodes should be named preemptively when they are expected to be used in a script. Nodes must be named before referenced in code.
 
 ## Other cases
