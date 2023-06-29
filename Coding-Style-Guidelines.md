@@ -2,6 +2,8 @@ Program://Noir's coding style was developed at the same time as the infancy of t
 
 # Project Contribution Guidelines
 
+By default, the entire project's primarily language will be English. Any plans to expand retranslations to features should change the client presentation of text to the language of the player's choice without changing the English internals.
+
 ## Terminology
 
 * A "component" will be the term for a scene that is intended to be instanced in another. The component itself can be comprised of an origin node, the child nodes, and even other components. The scenes that are not meant to be instanced in others will not be referred to as a component.
@@ -37,20 +39,23 @@ Files, scenes, and scripts use hyphen-case with prepended terms.
 
 ## Groups
 
-Groups use TitleCase, with the word "Group" prepending each group.
+Groups use CapitalCase, with the word "Group" prepending each group.
 
 ## Node and Scenes
 
-Most nodes should not be renamed. The exceptions are listed below:
+Nodes are general not renamed. The exceptions (always in CapitalCase) are as follows:
 
-* Nodes are named with TitleCase.
-* Filenames and node names should match. As a pair, they should be unique.
-  * ui-menu and UIMenu should be completely unique in the project.
+* A container whose siblings are also referenced in code (usually in the form of a node path), so as to distinguish between them.
+* The node has coded behavior. For example, a button with a signal that does something.
+
+Filenames and node names should match. As a pair, they should be unique.
+* For example, ui-main-menu.tscn, ui-main-menu.gd, and UIMainMenu as a node name should each have one occurrence in the entire project. In other words, no "ui-main-menu.tscn/gd" in some other folder, no other nodes with the UIMainMenu name. Names are all as unique as possible.
+* The exception to this would be Container nodes, as these can be super common.
 
 ### Actors and Collisions
 
 * Actors should have either a CharacterBody2D/3D or a generic Node2D/3D node (if stationary) as the owner, prepended with "Actor".
-* Area2D nodes are named with "A2D" prepending a TitleCase name, ideally what the detection should be for. A door detecting a player would have A2DPlayer. Use a multi-line comment to detail what other things an area should detect.
+* Area2D nodes are named with "A2D" prepending a CapitalCase name, ideally what the detection should be for. A door detecting a player would have A2DPlayer. Use a multi-line comment to detail what other things an area should detect.
 * CollisionShape2D nodes work like Area2D but use CS2D instead (-3D uses same rules).
 
 ### Rooms
@@ -67,8 +72,8 @@ Most nodes should not be renamed. The exceptions are listed below:
 
 ## Other cases
 
-* Custom input names use Capital Case.
-* Animations (in the AnimationPlayer and AnimatedSprite2D) are named with snake_case. Use _L or _R at the end for left/right facing sprites in 2D games.
+* Custom input names use Title Case. This is because GDTemplate uses that name in the keybinding. This may change if the project ends up being able to retranslate the keybinding UI.
+* Animations (in the AnimationPlayer and AnimatedSprite2D) are named with hyphen-case, as they're considered like an asset. Use -L or -R at the end for left/right facing sprites in 2D games.
 
 ---
 
@@ -102,18 +107,20 @@ Debug Info:
 ## Properties and variables.
 
 * Declarations of signals (and the documentation commentary for it) should come next.
-* `onready` variables should go, next. They should be static typed and should use camelCase.
+* `onready` variables should go, next.
+  * If an onready variable does not reference a node, use snake_case.
+  * If an onready variable references a node, use camelCase.
 * `const` constants come after that. Do not use tab to align the values and signs and such. Constants should be static typed. Constants use the traditional CONSTANT_CASE.
+  * Constants are not used to reference nodes.
 * `enum` enumerations are constants. The name and the members of the enumerations use CONSTANT_CASE.
 * `@export`ed variables must come before all other public variables.
-  * Example: `@export (type) var variable_name = value
-* `var` variables are after that, static typed. They are named using camelCase.
-* Private variables are prepended with an underscore and use camelCase.
-  * Private variables will either be variables that are only used by the local class or involve the `setget` keyword, which implies a side effect for if the variable is set or obtained. This means that the vast majority of your variables will be public.
-  * Private functions will be named similarly, too (leading underscore). Note that leading underscores is how signal functions are also named. Any function that is used by an outside node is considered a public function.
-* **Exception:** Variables that refer to nodes that are children of the owner the script is associated with are to be named with `n` prefacing the node's name (and `n_` when the node is outside of the scene), or `c` if it's a Node that helps break up a long script into different parts (such as `cSig` for c-signals.gd). These variables are named with camelCase and are always public.
-  * Said node should have a unique name in `CapitalCase` as in the naming conventions.
-  * An example of this would be `nA2DPlayer` (child) or `n_A2DPlayer` (found elsewhere).
+  * Example: `@export var variable_name: type = default_value
+* `var` variables are after that, static typed. They are named using snake_case.
+  * "Private variables" are not a feature of Godot and do not have style guidance.
+* Any variable (not a constant) that references nodes...
+  * ... That are children of the node in a scene tree or being added as a child to that node must be prepended with an 'n'.
+  * ... That are or will be located in a parent, sibling, or elsewhere must be prepended with an 'n_'.
+  * The remainder of that variable must be the node's name. This is why unique names are encouraged in the project.
 
 ---
 
@@ -122,28 +129,30 @@ Debug Info:
 ## Placement/arrangement and spacing.
 * Functions are placed below everything previously mentioned.
 * Each function must be separated from the next using double-spacing (two empty lines).
+  * You can use a multi-line comment to visually show "groups" of functions to make navigation easier.
 * Functions intended to respond to signals are located at the top of the functions.
-* Functions intended to specify setgets are located immediately after.
+* Functions intended to specify sets and gets are located immediately after.
 * If a function references another one located within the script, then the order in which those two functions are arranged are:
   1. referred function
   2. referring function.
+  * Functions that call each other (recursion) should be avoided, but you can use whichever order makes the most sense.
   * Because of this, the `_process()` and `_process_physics()` functions would likely appear near the bottom of the script.
-* A `destroy()` function should be placed at the bottom of any class that is meant to have a representation in the game as an interactive entity. This function allows us to `queue_free()` the entity while doing any other cleanup.
+* A `destroy()` function should be placed at the bottom of any class that is meant to have a representation in the game as an interactive entity. This function allows us to `queue_free()` the entity after doing any other cleanup, such as signal disconnects.
 
 ## Function specification
 * Before the function definition, if you have any comments or notes, use the multiline, even if it's a single line.
 * Functions should explicitly specify a return type, even when there is none (use void).
-* A single space between each of the parentheses is required in function definitions and calls. Example: `( test )`
+* A single space between each of the parentheses is required in function definitions and calls. Example: `( variable: type )`
 * All parameters need to be static typed. If there are too many variables to fit between 80 characters, then the definition should be split into multiple lines. The parameters should be detailed in a multiline comment *above* the function itself, not in the parameters.
 
 ### Specific rules about code within the function.
 
 #### Variable placement
-* Have node variables be defined at the top of the function, even if they appear much later on in that function call.
+* Have node variables be defined at the top of the function, even if they appear or are set much later on in that function call.
   * **Exception:** The node variable is only used in a branch in your code.
 #### Returns
-* Sometimes, we use defensive returns that cut the function short to respond to alternative circumstances than are typically expected. Please add either an empty line or a single-line comment to create a visual separation between the return statement and the non-related code.
-* If the function is intended to return a value, the return statement should not be made in the middle of the function. It must be at the end and it should only be at the beginning if there is a necessary return statement for a particular circumstance.
+* Sometimes, we use defensive returns that cut the function short to respond to alternative circumstances than are typically expected. Please add either an empty line or a single-line comment to create a visual separation between the defensive return statements and the remaining code.
+* If the function is intended to return a value, the return statement should not be made in the middle of the function unless it is being used defensively. It must be at the end and it should only be at the beginning if there is a necessary return statement for a particular circumstance.
 #### If statements and similar
 * Always use parentheses, spaced. For example: `if( ( one + one == two ) or ( one * two == two ) ):`
 * When an if statement is long and needs multiple lines, first evaluate if you can simplify the if statement by rewriting the code structure. Always use `and` and `or`. Use the `and` and `or` keywords (and parentheses if necessary) to separate the conditions into multiple lines. Below is an example:
@@ -162,7 +171,7 @@ if( condition1 - condition4 != 0.0
   * The use of self should be avoided in general.
 * Try to arrange code and initialize it in the same places.
 * Use static typing, it helps prevent avoidable bug-hunting situations.
-* Use descriptive names for variables, using camelCase for its balance of compression and readability.
+* Use descriptive names for variables, using snake_case or camelCase as explained for their readability and identification.
 * Use descriptive names for functions, using snake_case, for its high readability.
 * Do not use comments to explain code on a machine level unless it's actually advanced enough to warrant it. Do use multi-line comments to help give general, natural-language context to a function. Explain what a function is _for_, not how it _works._ Use a clean and readable coding style to do the latter.
 * In the same manner mentioned above, make a multi-line comment for the script as a whole to explain what it is intended for.
