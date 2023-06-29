@@ -109,6 +109,7 @@ Debug Info:
 ## Properties and variables.
 
 * Declarations of signals (and the documentation commentary for it) should come next.
+  * Signals use snake_case.
 * `onready` variables should go, next.
   * If an onready variable does not reference a node, use snake_case.
   * If an onready variable references a node, use camelCase.
