@@ -61,6 +61,7 @@ Filenames and node names should match. As a pair, they should be unique.
 ### Rooms
 
 * Rooms should have a generic ControlNode as the owner, prepended with "Room".
+  * The exception to the prepend room is the main room, named Main. What can I say? I'm a C programmer.
 * In 2D games, rooms should have two Node2Ds intended for grouping around the player actor, titled "Below Player" and "Above Player"
  * Tilesets should use a unique, descriptive name.
 * All rooms should have a Node node for grouping exit door actors ("Exits").
