@@ -143,7 +143,8 @@ Debug Info:
 * A `destroy()` function should be placed at the bottom of any class that is meant to have a representation in the game as an interactive entity. This function allows us to `queue_free()` the entity after doing any other cleanup, such as signal disconnects.
 
 ## Function specification
-* Before the function definition, if you have any comments or notes, use the multiline, even if it's a single line.
+* Before the function definition, *if* you have any comments or notes, use the multiline, even if it's a single line.
+* Functions use snake_case. Functions that define signal behavior are prepended with a '_', much like built-in signals in Godot.
 * Functions should explicitly specify a return type, even when there is none (use void).
 * A single space between each of the parentheses is required in function definitions and calls. Example: `( variable: type )`
 * All parameters need to be static typed. If there are too many variables to fit between 80 characters, then the definition should be split into multiple lines. The parameters should be detailed in a multiline comment *above* the function itself, not in the parameters.
