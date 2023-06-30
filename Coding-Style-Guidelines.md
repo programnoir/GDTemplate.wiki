@@ -125,6 +125,7 @@ Debug Info:
 * `enum` enumerations are constants. The name and the members of the enumerations use CONSTANT_CASE.
 * `@export`ed variables come next, and must come before all of the remaining variables.
   * Example: `@export var variable_name: type = default_value
+* Preloaded PackedScene variables go here.
 * `var` variables are after that, static typed. They are named using snake_case.
   * "Private variables" are not a feature of Godot and do not have style guidance.
 * Any variable (not a constant) that references nodes...
