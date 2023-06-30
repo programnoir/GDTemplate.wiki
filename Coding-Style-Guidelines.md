@@ -130,6 +130,7 @@ Debug Info:
 * Any variable (not a constant) that references nodes...
   * ... That are children of the node in a scene tree or being added as a child to that node must be prepended with an 'n'.
   * ... That are or will be located in a parent, sibling, or elsewhere must be prepended with an 'n_'.
+  * Variables that refer to a preloaded PackedScene must be prepended with a 'p_'.
   * The remainder of that variable must be the node's name. This is why unique names are encouraged in the project.
 
 ---
