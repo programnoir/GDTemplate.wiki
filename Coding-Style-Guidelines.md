@@ -32,7 +32,7 @@ Files, scenes, and scripts use hyphen-case with prepended terms.
 | ------- | ----------- |
 | actor- | Actors used in rooms. |
 | base- | Parent templates (scenes, classes, code); mainly for actors. |
-| global- | "Global" code (in scope). |
+| global- | "Global" code (in scope). Autoloads are an example. |
 | level- | Denotes intended layer of graphics and tilesets. |
 | room- | Rooms. |
 | ui- | User interfaces. |
@@ -40,6 +40,11 @@ Files, scenes, and scripts use hyphen-case with prepended terms.
 ## Groups
 
 Groups use CapitalCase, with the word "Group" prepending each group.
+
+## Autoloads
+
+Autoloads use CapitalCase and are prepended with the word "Global" due to its global scope.
+* The .gd files of an autoload use hyphen-case and are prepended with -global.
 
 ## Node and Scenes
 
