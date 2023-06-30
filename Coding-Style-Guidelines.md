@@ -44,7 +44,8 @@ Groups use CapitalCase, with the word "Group" prepending each group.
 ## Autoloads
 
 Autoloads use CapitalCase and are prepended with the word "Global" due to its global scope.
-* The .gd files of an autoload use hyphen-case and are prepended with -global.
+* The .gd files of an autoload are prepended with global-.
+* If the Autoload is also a UI, this is combined with the UI naming conventions listed later on.
 
 ## Node and Scenes
 
