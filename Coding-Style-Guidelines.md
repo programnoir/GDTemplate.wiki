@@ -123,7 +123,7 @@ Debug Info:
 * `const` constants come after that. Do not use tab to align the values and signs and such. Constants should be static typed. Constants use the traditional CONSTANT_CASE.
   * Constants are not used to reference nodes.
 * `enum` enumerations are constants. The name and the members of the enumerations use CONSTANT_CASE.
-* `@export`ed variables must come before all other public variables.
+* `@export`ed variables come next, and must come before all of the remaining variables.
   * Example: `@export var variable_name: type = default_value
 * `var` variables are after that, static typed. They are named using snake_case.
   * "Private variables" are not a feature of Godot and do not have style guidance.
