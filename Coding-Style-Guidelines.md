@@ -91,19 +91,18 @@ Filenames and node names should match. As a pair, they should be unique.
 ## Overhead
 
 * At the top of a class's script, the `tool` keyword, the `extends` keyword, and the `class_name` keyword should go in this order and come first.
-* Next, a multi-line comment should be there to explain the intended purpose of the script.
-  * Usually contains a Description, Properties, Notes, and Debug Info (uses tab to clearly indicate part of a section).
-    * Properties, Notes, and Debug Info are all optional.
-    * Do not add Properties unless it's difficult to explain in one comment.
+* Godot now supports native documentation tools for describing the class. [You'll find that information here.](https://docs.godotengine.org/en/latest/tutorials/scripting/gdscript/gdscript_documentation_comments.html)
+* Optionally, a multi-line comment should be there to explain the intended purpose of the script.
+  * Usually contains Notes and Debug Info (uses tab to clearly indicate part of a section).
   * Paragraphs will have a space in front of lines that are still associated with the first.
 
 Here's an example:
 ```
+## A brief description of the class.
+##
+## A more detailed description of the class.
+## More descriptions. These are merged by Godot into one line.
 """
-Description:
-	General behavior script for doors.
-Properties:
-	Node _state_machine - A reference to the StateMachine node.
 Notes:
 	* owner.is_on_floor() only updates when calling move_and_slide().
 Debug Info:
