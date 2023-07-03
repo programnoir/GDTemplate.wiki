@@ -161,6 +161,7 @@ Debug Info:
 #### Variable placement
 * Have node variables be defined at the top of the function, even if they appear or are set much later on in that function call.
   * **Exception:** The node variable is only used in a branch in your code.
+  * **Exception 2:** The variable is defined after defensive returns.
 #### Returns
 * Sometimes, we use defensive returns that cut the function short to respond to alternative circumstances than are typically expected. Please add either an empty line or a single-line comment to create a visual separation between the defensive return statements and the remaining code.
 * If the function is intended to return a value, the return statement should not be made in the middle of the function unless it is being used defensively. It must be at the end and it should only be at the beginning if there is a necessary return statement for a particular circumstance.
