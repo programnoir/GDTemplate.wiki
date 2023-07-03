@@ -142,7 +142,7 @@ Debug Info:
 * Functions are placed below everything previously mentioned.
 * Each function must be separated from the next using double-spacing (two empty lines).
   * You can use a multi-line comment to visually show "groups" of functions to make navigation easier.
-* Functions intended to respond to signals should be placed in a child node named Signals. If such a function must be in a different node, these functions are to be placed at the top of the functions.
+* Functions intended to respond to signals should be placed in a child node named Signals. If such a function must be in a different node, these functions are to be placed at the top of the functions, with the exceptions of _ready, _enter_tree, and _exit_tree.
 * Functions intended to specify sets and gets are located immediately after.
 * If a function references another one located within the script, then the order in which those two functions are arranged are:
   1. referred function
