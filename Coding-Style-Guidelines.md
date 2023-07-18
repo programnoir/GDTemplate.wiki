@@ -54,9 +54,10 @@ Nodes are general not renamed. The exceptions (always in CapitalCase) are as fol
 * A container whose siblings are also referenced in code (usually in the form of a node path), so as to distinguish between them.
 * The node has coded behavior. For example, a button with a signal that does something.
 
-Filenames and node names should match. As a pair, they should be unique.
+Filenames and node names should match. As a pair, we should try to make a unique naming scheme to distinguish it from other parts of the project.
 * For example, ui-main-menu.tscn, ui-main-menu.gd, and UIMainMenu as a node name should each have one occurrence in the entire project. In other words, no "ui-main-menu.tscn/gd" in some other folder, no other nodes with the UIMainMenu name. Names are all as unique as possible.
 * The exception to this would be Container nodes, as these can be super common.
+* Another exception to this is if you're reusing a node and its functionality in another place. For example, copying the UI for changing settings from UISettings to UIFirstSetup.
 
 ### Actors and Collisions
 
