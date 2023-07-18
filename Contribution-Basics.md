@@ -3,7 +3,7 @@ If you'd like to contribute to GDTemplate, the steps are generally straightforwa
 # With Github Desktop
 1. Download [Github Desktop](https://desktop.github.com/)
 2. Install the application and run some initial application setup.
-3. Navigate to https://github.com/nitronova/GDTemplate
+3. Navigate to https://github.com/programnoir/GDTemplate
 4. Use the green dropdown menu to open the project with Github Desktop.
 5. Complete adding the project to a dedicated development folder.
 
