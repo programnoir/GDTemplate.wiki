@@ -26,7 +26,7 @@ This is a rather new section so this may get updated with new info.
 ## Testing/Performance Review
 Testing reviews look for edge cases where a bug through normal use of the project's features can occur. It is recommended that you obtain the version of the project in the pull request's branch using Github Desktop. Instead of making a bug report in the issues section, leave a comment in the pull request thread asking for the developer to address the edge case. It should be clarified if you're making an opinion about how the feature should work in that case or if there is a bug where there was expected behavior and then unexpected behavior.
 
-## Code Style Adherence Review
+## Translations/Code Style Adherence Review
 Style adherence reviews can be more involved. It is recommended that you are familiar with gdscript before performing a style adherence review.
 1. On the right-hand panel of the pull request, add yourself as a reviewer.
 2. Navigate to the Files Changed tab. It is recommended that you open a tab with https://github.com/programnoir/GDTemplate/wiki/Coding-Style-Guidelines on the side.
