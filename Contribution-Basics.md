@@ -18,12 +18,11 @@ GDTemplate requires all commits to be signed before merging. Below is a very str
 6. Once added, you'll see a Key ID listed for your GPG key. Take note of this Key ID.
 6. Open your command prompt and run `git config --global --edit` to edit your config file (you can't do this in Github Desktop yet).
 7. Edit your config file with this information and restart Github Desktop. Your code will now be signed and verified with Github.
-
 ```
 [user]
   name = Firstname Lastname
-  email = you@youremail.gov
-  signingkey = Paste your Key ID here.
+  email = you@youremail.gov (use the email you sign in with on github)
+  signingkey = Paste your Key ID here
 [gpg]
   program = gpg.exe
 [commit]
@@ -31,6 +30,12 @@ GDTemplate requires all commits to be signed before merging. Below is a very str
 [tag]
   gpgsign = true
 ```
+
+## Mac
+I don't have a mac, so I can't give a straightforward set of steps for generating your keys.
+* https://gpgtools.org/ Mac users may be able to use this resource to get their key generated.
+* You'll need to replace `program = gpg.exe` with `program = gpg`
+* More information here: https://gist.github.com/xavierfoucrier/c156027fcc6ae23bcee1204199f177da
 
 # Creating a branch for development
 1. Navigate to [issues](https://github.com/nitronova/GDTemplate/issues) and pick an existing issue.
