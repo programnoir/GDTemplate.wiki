@@ -1,11 +1,36 @@
 If you'd like to contribute to GDTemplate, the steps are generally straightforward. Note: this is not the steps for basic use, this is for people adding code to the project itself, rather than using it for their own game projects.
 
-# With Github Desktop
+# With Github Desktop (Win/Mac)
 1. Download [Github Desktop](https://desktop.github.com/)
 2. Install the application and run some initial application setup.
 3. Navigate to https://github.com/programnoir/GDTemplate
 4. Use the green dropdown menu to open the project with Github Desktop.
 5. Complete adding the project to a dedicated development folder.
+
+# Adding a GPG signature key to your commits.
+GDTemplate requires all commits to be signed before merging. Below is a very straightforward guide to setting this up:
+## Windows
+1. First, install GPG4Win, and include Kleopatra in the installation: https://www.gpg4win.org/download.html
+2. Next, open Kleopatra and generate a pair of keys.
+3. Right-click on the new key and "Export" it to a .asc file. Do NOT select "Export Secret Keys."
+4. Open the .asc file in a text editor like notepad and copy its contents.
+5. https://github.com/settings/keys -> New GPG Key -> Paste contents and give it a name.
+6. Once added, you'll see a Key ID listed for your GPG key. Take note of this Key ID.
+6. Open your command prompt and run `git config --global --edit` to edit your config file (you can't do this in Github Desktop yet).
+7. Edit your config file with this information and restart Github Desktop. Your code will now be signed and verified with Github.
+
+```
+[user]
+  name = Firstname Lastname
+  email = you@youremail.gov
+  signingkey = Paste your Key ID here.
+[gpg]
+  program = gpg.exe
+[commit]
+  gpgsign = true
+[tag]
+  gpgsign = true
+```
 
 # Creating a branch for development
 1. Navigate to [issues](https://github.com/nitronova/GDTemplate/issues) and pick an existing issue.
