@@ -155,7 +155,7 @@ Debug Info:
 * Functions use snake_case. Functions that define signal behavior are prepended with a '_', much like built-in signals in Godot.
 * Functions should explicitly specify a return type, even when there is none (use void).
 * A single space between each of the parentheses is required in function definitions and calls. Example: `( variable: type )`
-* All parameters need to be static typed. If there are too many variables to fit between 80 characters, then the definition should be split into multiple lines. The parameters should be detailed in a multiline comment *above* the function itself, not in the parameters.
+* All parameters need to be static typed. If there are too many variables to fit between 80 characters, then the definition should be split into multiple lines. If needed, the parameters should be detailed in a multiline comment *above* the function itself, not in the parameters, and should use one or two tabs for indentation.
 
 ### Specific rules about code within the function.
 
@@ -168,7 +168,7 @@ Debug Info:
 * If the function is intended to return a value, the return statement should not be made in the middle of the function unless it is being used defensively. It must be at the end and it should only be at the beginning if there is a necessary return statement for a particular circumstance.
 #### If statements and similar
 * Always use parentheses, spaced. For example: `if( ( one + one == two ) or ( one * two == two ) ):`
-* When an if statement is long and needs multiple lines, first evaluate if you can simplify the if statement by rewriting the code structure. Always use `and` and `or`. Use the `and` and `or` keywords (and parentheses if necessary) to separate the conditions into multiple lines. Below is an example:
+* When an if statement is long and needs multiple lines, first evaluate if you can simplify the if statement by rewriting the code structure. Always use `and` and `or`. Use the `and` and `or` keywords (and parentheses if necessary) to separate the conditions into multiple lines. I traditionally use two tabs, but a single tab is fine, too, as long as the end parentheses is on its own line and matches the indentation of the if keyword. Below is an example:
 ```
 if( condition1 - condition4 != 0.0
   and etceteraEtcetera
