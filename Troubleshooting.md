@@ -6,11 +6,15 @@ Game developers like you and me are not sysadmins, engineers, or tech support! W
 
 # Crash or Softlock Related Issues
 
+## 4.0.2 Softlock
+
 **Issue:** When I downloaded the game template for the first time, Godot stalled out and a second window that opened stalled out, too. What happened?
 
 **Solution:** I reproduced this issue in Godot 4.0.2 in the main branch. I believe that it has something to do with import files and other files from the .godot folder that automatically generates as you work on a project. Because we no longer include files from the .godot folder in our project, they need to be regenerated. Godot 4.0.2 seems to softlock (either permanently or for much longer than I'm willing to wait) while generating these files. This issue does not occur in 4.1.1, however. What seemed to work for me is force exiting the application, launching Godot again, and reopening the project. This should resolve the crashing issue. Because of this crash issue, I intend to move the project to 4.1.1.
 
 # Known Error Related Issues
+
+## 4.1.1: Condition "!named_globals.has(p_name)" is true
 
 **Issue:** When I enabled the plugins, I received the following error: `Condition "!named_globals.has(p_name)" is true`. When I enable the GDDialog plugin, the Dialog Records button does not appear in the bottom bar.
 
