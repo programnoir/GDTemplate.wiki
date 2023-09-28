@@ -22,7 +22,7 @@ Game developers like you and me are not sysadmins, engineers, or tech support! W
 
 # Download Related Issues
 
-## 4.0.2: Cannot Exit Dialog Records
+## 4.0.2+: No Dialog Records Back Button
 
 **Issue:** When I edit a record, there is no back button icon in the top left corner. I can locate the button, but the icon is not properly displayed.
 
