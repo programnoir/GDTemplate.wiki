@@ -26,4 +26,4 @@ Game developers like you and me are not sysadmins, engineers, or tech support! W
 
 **Issue:** When I edit a record, there is no back button icon in the top left corner. I can locate the button, but the icon is not properly displayed.
 
-**Solution:** This occurred on exactly one device, so I think this is a one-off case, but just in case, I recommend downloading the project again and reopening it.
+**Solution:** This occurred on exactly one device and could not replicate the issue on it, so I think this is a one-off case, but just in case, I recommend downloading the project again and reopening it.
