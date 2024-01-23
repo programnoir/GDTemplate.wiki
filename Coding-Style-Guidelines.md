@@ -25,6 +25,8 @@ Folders use snake_case. The folder organization is as follows:
 | rooms | Scenes intended to serve as maps the player can traverse. |
 | ui | Scenes contaning GUI that the player interacts with. |
 
+Folders within a folder using these naming conventions are encouraged to omit prepended or redundant parts of said names, so long as clarity is maintained.
+
 ## Files
 
 Files, scenes, and scripts use hyphen-case with prepended terms.
@@ -36,6 +38,8 @@ Files, scenes, and scripts use hyphen-case with prepended terms.
 | level- | Denotes intended layer of graphics and tilesets. |
 | room- | Rooms. |
 | ui- | User interfaces. |
+
+Files within a folder using these similar naming conventions are encouraged to omit prepended or redundant parts of said names, so long as clarity is maintained.
 
 ## Groups
 
