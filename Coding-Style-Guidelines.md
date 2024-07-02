@@ -2,7 +2,7 @@ Program://Noir's coding style was developed at the same time as the infancy of t
 
 # Project Contribution Guidelines
 
-By default, the entire project's primarily language will be English. Any plans to expand retranslations to features should change the client presentation of text to the language of the player's choice without changing the English internals.
+By default, the entire project's primary language will be English. Any plans to expand retranslations to features should change the client presentation of text to the language of the player's choice without changing the English internals.
 
 ## Terminology
 
