@@ -2,11 +2,17 @@ This is a page dedicated to known troubleshooting and workarounds. This may be u
 
 # Disclaimer: I Am Not Your Tech Support
 
-Game developers like you and me are not sysadmins, engineers, or tech support! While I can test and offer Godot-related solutions in Windows, I cannot provide technical support advice. The software is provided as-is, and by using the software you agree that I am not liable for issues (see the LICENSE files for details). I can recommend general stuff like "hey contact Microsoft Support for help updating your operating system" or "contact the graphics driver manufacturing company for help updating your graphics drivers." But I will never suggest that you "wing it" in your DNS, System32, registry, etc. Performing actions in those areas can cause huge computer issues, so I will always advise seeking a qualified professional to help you make those changes.
+The software is provided as-is, and by using the software you agree that I am not liable for issues resulting from its use (see the LICENSE files for details). I do not recommend changing your DNS, System32, registry, etc. I advise seeking a qualified professional to help you.
 
 # Crash or Softlock Related Issues
 
 # Known Error Related Issues
+
+## 4.2.0: Scene has missing dependencies
+
+**Issue:** res-theme-default.tres has broken dependencies (Atkinson-Hyperlegible-Regular-102.ttf
+
+**Solution:** Your import files were not generated, at the time. You may also see some related error messages like "No loader found for resource Atkinson-Hyperlegible-Regular-102.ttf (expected type: FontFile)" and "Condition !importer.is_valid() is true. Continuing". At the top menu bar, select "Project" -> "Reload Current Project" -> "Save and Load" modified resources. This should resolve the issue.
 
 ## 4.1.1: Condition "!named_globals.has(p_name)" is true
 
@@ -18,19 +24,21 @@ Game developers like you and me are not sysadmins, engineers, or tech support! W
 
 # Download Related Issues
 
-## 4.0.2+: No Dialog Records Back Button
-
-**Issue:** When I edit a record, there is no back button icon in the top left corner. I can locate the button, but the icon is not properly displayed.
-
-**Solution:** This occurred on exactly one device and could not replicate the issue on it, so I think this is a one-off case, but just in case, I recommend downloading the project again and reopening it.
-
-**Update:** This issue should be resolved as of 1.0, but I'll keep it here just in case.
+None active
 
 
 ***
 
 
 # Archived Issues
+
+## 4.0.2+: No Dialog Records Back Button
+
+**Issue:** When I edit a record, there is no back button icon in the top left corner. I can locate the button, but the icon is not properly displayed.
+
+**Solution:** This occurred on exactly one device and could not replicate the issue on it, so I think this is a one-off case, but just in case, I recommend downloading the project again and reopening it.
+
+**Update:** This issue is resolved as of 1.0, has not been reproduced.
 
 ## 4.0.2 Softlock
 
